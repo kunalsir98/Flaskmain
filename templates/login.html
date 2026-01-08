@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Login</h2>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <!-- Email Field -->
+    <p>
+        {{ form.email.label }} <br>
+        {{ form.email(size=32) }}
+        {% if form.email.errors %}
+            <br>
+            <small style="color:red;">
+                {{ form.email.errors[0] }}
+            </small>
+        {% endif %}
+    </p>
+
+    <!-- Password Field -->
+    <p>
+        {{ form.password.label }} <br>
+        {{ form.password(size=32) }}
+        {% if form.password.errors %}
+            <br>
+            <small style="color:red;">
+                {{ form.password.errors[0] }}
+            </small>
+        {% endif %}
+    </p>
+
+    <p>
+        {{ form.submit(class="btn btn-primary") }}
+    </p>
+</form>
+
+<p>
+    Don’t have an account?
+    <a href="{{ url_for('register') }}">Register here</a>
+</p>
+{% endblock %}
